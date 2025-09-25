@@ -1,0 +1,28 @@
+from pydantic import BaseModel
+
+
+class Address(BaseModel):
+    street: str
+    city: str
+    pin:str
+
+class Patient(BaseModel):
+    name:str
+    gender:str =" Male"
+    age:int
+    address: Address
+
+
+address_info = {'street': '123 Main St', 'city': 'Springfield', 'pin': '12345'}
+
+address1=Address(**address_info)
+
+patient_info = {'name': 'John Doe',"age": 30, 'address': address1}
+
+patient1= Patient(**patient_info)
+
+temp=patient1.model_dump(exclude_unset=True)
+
+print(temp)
+
+print(type(temp))
